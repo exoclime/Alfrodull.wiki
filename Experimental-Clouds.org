@@ -8,6 +8,7 @@ f_{cloud} parameter could become a local parameter, which would need to be compu
 cloud absorption, scattering, asymetry could be localised instead of using a single value per wavelength.
 
 Here are the steps to follow to extend this:
-- replace input table per wavelength by input lookup table per wavlength, pressure, ttemperature, etc...
+- replace input table per wavelength by input lookup table per wavlength, pressure, temperature, etc...
 - add a table of this value per volume element and wavelength bin.
-- add an interpolation function similar to the ones usedd for gas properties.
+- add an interpolation function similar to the ones used for gas properties.
+- change code in ~trans_iso~ and ~trans_noniso~ to use per volume element table instead of direct lookup table access.
