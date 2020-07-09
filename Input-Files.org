@@ -60,7 +60,7 @@ The same operation can be done interactively with the jupyter notebook ~tools/cr
 - ~input/stellar_spectrum_wasp43_r500.h5~: stellar spectrum for Wasp43, resolution R=500
 
 * Clouds
-Cloud files can be provided.
+Optional cloud file.
 ** Format
 HDF5 file in SI units, containing linear tables of values per wavelength bin, also matching opacity binning:
 - wavelength: wavelength bins centers [m]
