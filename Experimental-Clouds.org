@@ -1,0 +1,13 @@
+Clouds are defined by a global f_{cloud} parameter, and a cloud file. 
+
+The cloud file is a table per wavelength bins, which means that the same parameters are applied to the whole atmosphere for each wavelength bin.
+
+* Extension
+f_{cloud} parameter could become a local parameter, which would need to be computed at the beginning of the loop.
+
+cloud absorption, scattering, asymetry could be localised instead of using a single value per wavelength.
+
+Here are the steps to follow to extend this:
+- replace input table per wavelength by input lookup table per wavlength, pressure, ttemperature, etc...
+- add a table of this value per volume element and wavelength bin.
+- add an interpolation function similar to the ones usedd for gas properties.
