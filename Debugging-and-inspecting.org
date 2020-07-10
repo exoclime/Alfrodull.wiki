@@ -22,5 +22,14 @@ This will add a directory `alfprof` directory to the output directory. It will d
 Some example of how one specific column can be studied by tinkering around with the development script `tools/devel/debug_data_plot.ipynb`.
 
 
+* Checks
+Uncoment those lines to run checks:
+
+in src/kernels/math_helpers.cu
+`#define MATH_HELPER_THOMAS_DD_CHECK`: checks if the block thomas algorithm matrix is diagonaly dominant.
+`#define MATH_HELPER_THOMAS_SOL_CHECK`: check solution of block  thomas algorithm by running the matrix multiplication on the solution and check the output vector.
+
+* debug
+`#define ZERO_PLANCK_FUNCTION`: set the planck function to 0. 
 
 
