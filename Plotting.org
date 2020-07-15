@@ -1,0 +1,14 @@
+Plotting can be done in the same way as it's done for THOR, using ~mjolnir~.
+
+Another way of doing plotting is to use the ~mjolnyr.ipynb~ jupyter notebook in the main THOR repository.
+
+You can set the path to your data directory and set some boolean switches at the head of the script before running it, and it will create plot and movies of the simulation.
+
+It contains plots of fluxes, Qheat, spectrum, and g0 and w0 if stored. 
+
+The ~muninn~ script can run the notebook and create an HTML version of the report. From the THOR directory, run:
+#+begin_src
+$ muninn -j ./mjolnir/mjolnyr.ipynb Path/to/thor/output/directory
+#+end_src
+
+the ~-j~ option points to the mjolnyr jupyter notebook to run.
