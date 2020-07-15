@@ -101,6 +101,27 @@ Step at which to stop Alf spin down. if -1, runs at full Alf untill end of simul
 * Alf_compute_every_nstep
 compute Alf every nstep instead of every step. Reuses Qheat computed at last active step in between.
 * Alf_num_parallel_columns
-Optimisation: run this number of columns computation in parallel. Depends on grid size, number of levels and number of bins. The simulation needs to fit into memory for this to work.
+Optimisation: run this number of columns computation in parallel. Depends on grid size, number of levels and number of bins. The simulation needs to fit into memory for this to work. If the program gives "out of memory" cuda errors, use a smaller number of columns.
+
+
+  For a simulation with 40 levels, here are some numbers used that fit into memory:
+
+|-----------------+-----------------------+----------------------------|
+| grid resolution | wavelength resolution | number of parallel columns |
+|-----------------+-----------------------+----------------------------|
+| g4              | r5                    |                       2562 |
+| g4              | r50                   |                       1284 |
+| g4              | r500                  |                        128 |
+| g5              | r5                    |                       1284 |
+| g5              | r50                   |                       1284 |
+| g6              | r5                    |                        512 |
+| g6              | r50                   |                        512 |
+| g6              | r500                  |                         80 |
+|-----------------+-----------------------+----------------------------|
+
+
+
+
+
 * Alf_debug
 Print out some debugging information. Mostly G_{\pm} values
