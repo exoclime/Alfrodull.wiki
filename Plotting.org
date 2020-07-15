@@ -12,3 +12,5 @@ $ muninn -j ./mjolnir/mjolnyr.ipynb Path/to/thor/output/directory
 #+end_src
 
 the ~-j~ option points to the mjolnyr jupyter notebook to run.
+
+Note: when running muninn with the option to create long videos, it might run into issues while opening all the files and caching them. If you get a "Too many open files" error, you might want to try to change the limit for the number of open files (check the limit with ~ulimit -n~ change the limit with ~ulimit -n 4096~
