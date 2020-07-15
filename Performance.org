@@ -1,0 +1,29 @@
+Performance test in various configurations:
+ - for grid resolution (glevel 4,5,6:  2562, 10242, 40962 points in mesh)
+ - 40 vertical levels (one test with 80 vertical levels)
+ - iso/non-iso
+ - wavelength resolution r5, r50, r500 (35, 323, 3192 bins)
+
+Noted the time taken for one step. Estimated the time to run 1500 simulation days. (one simulation step is 300s, estimated run time for 432000 steps)
+
+|------------+-------------+-----------------------+--------+-----------------------------------|
+| iso/noniso | grid        | wavelength resolution | s/step | run time for 1500 sim days (days) |
+|------------+-------------+-----------------------+--------+-----------------------------------|
+| iso        | g4          | r5                    |    0.2 |                                1. |
+| iso        | g4          | r50                   |    1.1 |                               5.5 |
+| iso        | g4          | r500                  |    9.8 |                               49. |
+| iso        | g4/80levels | r5                    |   0.77 |                              3.85 |
+| noniso     | g4          | r5                    |    0.3 |                               1.5 |
+| noniso     | g4          | r50                   |    2.0 |                               10. |
+| noniso     | g4          | r500                  |   18.7 |                              93.5 |
+| iso        | g5          | r5                    |    0.7 |                               3.5 |
+| noniso     | g5          | r5                    |    1.2 |                                6. |
+| iso        | g6          | r5                    |    3.1 |                              15.5 |
+| iso        | g6          | r50                   |     17 |                               85. |
+| iso        | g6          | r500                  |    161 |                              805. |
+| noniso     | g6          | r5                    |    5.2 |                               26. |
+| noniso     | g6          | r50                   |     32 |                              160. |
+|------------+-------------+-----------------------+--------+-----------------------------------|
+
+The sims are run on an AMD Ryzen Threadripper 3960X with a NVIDIA RTX2080Ti graphics card.
+
