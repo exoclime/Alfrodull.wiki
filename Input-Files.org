@@ -28,11 +28,11 @@ HELIOS' file in CGS unit can be converted to SI using the ~tools/opacities_to_si
 Some example files are provided in the ~input~ directory, from 0.35um to 200um:
 - opac_sample_r5.h5: resolution R5 sample from Helios default mixture. 35 wavelength bins. 
 - opac_sample_r50.h5: resolution R50 sample from Helios default mixture. 323 wavelength bins. 
-- (opac_sample_r500.h5: resolution R500 sample from Helios default mixture. 3192 wavelngth bins. available on demand, as it doesn't fit github binary file limitation)
+- [[https://thor.lampshade.ch/input_data/opac_sample_r500.h5][opac_sample_r500.h5]]: resolution R500 sample from Helios default mixture. 3192 wavelength bins. (stored externally, does not fit on GitHub)
 And same as above, in SI units:
 - opac_sample_SI_r5.h5
 - opac_sample_SI_r50.h5
-- (opac_sample_SI_r500.h5)
+- [[https://thor.lampshade.ch/input_data/opac_sample_SI_r500.h5][opac_sample_SI_r500.h5]] (stored externally, does not fit on GitHub)
 
 * Stellar Spectrum
 A stellar spectrum template can be used as input to Alfrodull, instead of the black-body spectrum.
@@ -57,7 +57,7 @@ The same operation can be done interactively with the jupyter notebook ~tools/cr
 ** Examples 
 - ~input/stellar_spectrum_wasp43_r5.h5~: stellar spectrum for Wasp43, resolution R=5
 - ~input/stellar_spectrum_wasp43_r50.h5~: stellar spectrum for Wasp43, resolution R=50
-- ~input/stellar_spectrum_wasp43_r500.h5~: stellar spectrum for Wasp43, resolution R=500
+- [[https://thor.lampshade.ch/input_data/stellar_spectrum_wasp43_r500.h5][stellar_spectrum_wasp43_r500.h5]] ~input/stellar_spectrum_wasp43_r500.h5~: stellar spectrum for Wasp43, resolution R=500
 
 * Clouds
 Optional cloud file.
