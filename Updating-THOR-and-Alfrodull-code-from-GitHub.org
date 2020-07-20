@@ -1,0 +1,58 @@
+Alfrodull is a git submodule in the THOR repository. That means both can actually be treated as separate git repositories. But they need to have code that is in sync. 
+
+(THOR has information to point to a version of Alfrodull that is in sync with it, but with multiple development branches, updating them in sync can be a bit finicky, simplest is to update them separately as below). 
+
+
+* Updating THOR and Alfrodull to latest version
+Before updating, check the branch you are on (see below) and then get the latest version. 
+
+In THOR directory, on ~dev~ branch, pull the latest:
+
+#+BEGIN_SRC
+thoruser@~/ $ cd prog/THOR
+thoruser@~/prog/THOR $ git pull
+#+END_SRC
+
+Then, in alfrodull subdirectory, on it's ~master~ branch:
+
+#+BEGIN_SRC
+thoruser@~/prog/THOR $ cd Alfrodull
+thoruser@~/prog/THOR/Alfrodull $ git pull
+#+END_SRC
+
+You can check the history to see if you're at the correct step.
+
+* Git tips
+** Checking the branch you are on
+#+BEGIN_SRC
+thoruser@~/prog/THOR $ git branch                                                                     
+* dev
+  main                                        
+#+END_SRC
+Shows you're on branch ~dev~. You can change branch with ~git checkout <branchname>~. 
+
+** Checking the local status of your directory
+The command ~git status~ shows if you have local changes and on what branch you are. 
+
+** Checking what history to see the version of the code you have
+The command ~git log~ shows you the history of the branch you are on, with the latest commit on top. (Quit by presssing ~q~). 
+
+#+BEGIN_SRC
+commit 0b682a7d685fdb0840d3ff346aede3ccb5dc8655
+Author: nab <nab@halo.lampshade.ch>
+Date:   Wed Jul 15 19:01:48 2020 +0200
+
+    fix include
+
+commit af7fced9caba1ec922a11118086f63198ec1ae2d
+Author: nab <nab@halo.lampshade.ch>
+Date:   Wed Jul 15 18:37:18 2020 +0200
+
+    scat corr and i2s tests
+
+#+END_SRC
+
+The top entry shows the latest version. It's called a _commit hash_ and is usually given with it's first characters (e.g.: ~0b682a~)
+
+
+
