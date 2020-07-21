@@ -65,8 +65,8 @@ Optional cloud file.
 HDF5 file in SI units, containing linear tables of values per wavelength bin, also matching opacity binning:
 - wavelength: wavelength bins centers [m]
 - asymmetry: cloud particle g_{0} 
-- absorption: cloud particle absorption cross section [m^-{2}]
-- scattering: cloud particle scattering cross section [m^-{2}]
+- absorption: cloud particle absorption cross section [m^{-2}]
+- scattering: cloud particle scattering cross section [m^{-2}]
 
 ** Tools
 A script is provided to convert a file from Daniel Kitzmann's files to Alfrodull input.
