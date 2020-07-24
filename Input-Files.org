@@ -20,7 +20,105 @@ Its an HDF5 file containing:
 - bin interface wavelengths in ~interface wavelengths~ (marks the borders of each bin), [cm or m] (optional, is computed from bin center wavelength if absent)
 - bin width in ~wavelength width of bins~, [cm or m] (optional, is computed from bin center wavelength if absent)
 
+*** Indexing
+with 
+- ~N_T~: number of temperature points (length of ~temperatures~)
+- ~N_P~: number of pressure points (length of ~pressures~)
+- ~N_L~: number of wavelength points (length of ~wavelengths~)
+- ~N_Y~: number of weights if using ktables, 1 if using sampling mode.
+- ~i_T~: temperature index
+- ~i_P~: pressure index
+- ~i_L~: wavelength index
+- ~i_Y~: weight index. In sampling mode, this is always 0.
 
+opacity value for temperature matching index ~i_T~, pressure ~i_P~, wavelength ~i_L~, weight ~i_Y~:
+
+#+BEGIN_SRC
+opacity(i_T, i_P, i_L, i_Y) = ktable[i_Y + N_Y * i_L + N_Y * N_L * i_P + N_Y * N_L * N_P * i_L]
+#+END_SRC
+
+Scattering:
+#+BEGIN_SRC
+scattering(i_T, i_P, i_L, i_Y) = rayleight_crosstable[i_L + N_L * i_P + N_L * N_P * i_T]
+#+END_SRC
+
+meanmolmass value:
+#+BEGIN_SRC
+meanmolmass(i_T, i_P, i_L, i_Y) = meanmolmass[i_P + N_P * i_T]
+#+END_SRC
+
+So, for e.g. an opacity file showing those tables:
+#+BEGIN_SRC
+kpoints                  Dataset {1076236}
+meanmolmass              Dataset {3332}
+pressures                Dataset {28}
+temperatures             Dataset {119}
+wavelengths              Dataset {323}
+weighted\ Rayleigh\ cross-sections Dataset {1076236}  
+#+END_SRC
+
+There is no ~ypoints~ table, so this file is in ~sampling mode~. There are 119 temperature points, 28 pressure points and 323 wavelength points. 
+- ~kpoints~ is 3 dimensional: 323 wavelength * 28 pressure * 119 temperature = 1076236 points
+- ~meanmolmass~ is 2 dimensional: 28 pressure * 119 temperature = 3332 points
+- ~weighted Rayleigh cross-sections~ is 3 dimensional: 323 wavelength * 28 pressure * 119 temperature = 1076236 points
+
+*** generation
+The opacity sample files have been generated with [[https://heliosexo.readthedocs.io/en/latest/sections/ktable.html][HELIOS' k-table generator]]. It needs opacity files from HELIOS-K, with the correct paths set in ~HELIOS/ktable/input/sampling_species/sample.dat~, using this ~param_ktable.dat~:
+
+
+#+BEGIN_SRC
+##############################################
+# Parameters for the K-table generator #
+##############################################
+
+################## 1ST STAGE --- INDIVIDUAL MOLECULES ##################
+
+### OPACITY FORMAT ###                                                             ### INFO ###
+                                                            
+format =                                ktable                                  (ktable, sampling)
+individual species calculation =        yes                                        (yes, no)
+
+--> only relevant if above is set to 'ktable' and 'no' <--                                     
+path to HELIOS-K output =               /helios-k/
+
+--> only relevant if above is set to 'sampling' and 'yes' <--
+path to sampling param file =           ./input/sampling_species/sample.dat
+sampling wavelength grid =              5    0.34  200                         (resolution, limits in micron [lower, upper])
+--------
+
+################## 2ND STAGE --- COMBINING INDIVIDUAL FILES TO MIXED TABLE ##################
+
+### COMBINING / WEIGHTING ###
+
+path to sampling output =               ./output/kr500/
+path to species file =                  ./input/final_species/sample.dat
+path to FastChem output =               ./input/chemistry/asplund_m0/
+path to condensation curves =           ./input/stability_curves/m0/
+path to final output (mixed table) =    ./output/kr500/mixed_sample/
+--------
+
+################### DANGER ZONE ################### PROCEED UPON OWN RISK ###################
+
+### EXPERIMENTAL ###
+
+special abundance =                     none                                     (none, no_H2O, pure_H2O, pure_CO2, venus)
+####################
+#+END_SRC
+
+It can be launched on slurm with the following job, with ~sbatch ktable.dat~
+#+BEGIN_SRC
+#!/bin/bash
+#SBATCH -D /home/<username>/prog/HELIOS/ktable
+#SBATCH -J ktablegen
+#SBATCH -n 1 --gres gpu:1 -p production
+#SBATCH --time 3-2
+#SBATCH --mem-per-cpu=16G
+#SBATCH --mail-type=ALL
+#SBATCH --mail-user=<user_email>
+#SBATCH --output="/home/<username>/slurm-ktable-%j.out"
+
+python3 ktable.py
+#+END_SRC
 
 ** Tools
 HELIOS' file in CGS unit can be converted to SI using the ~tools/opacities_to_si.py~ python script.
