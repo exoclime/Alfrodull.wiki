@@ -120,6 +120,12 @@ It can be launched on slurm with the following job, with ~sbatch ktable.dat~
 python3 ktable.py
 #+END_SRC
 
+After that, they were converted from CGS to SI with:
+
+#+BEGIN_SRC
+python3 tools/opacities_to_si.py input/opac_sample_r500.h5 input/opac_sample_SI_r500.h5
+#+END_SRC
+
 ** Tools
 HELIOS' file in CGS unit can be converted to SI using the ~tools/opacities_to_si.py~ python script.
 ** Example files
