@@ -34,7 +34,7 @@ with
 opacity value for temperature matching index ~i_T~, pressure ~i_P~, wavelength ~i_L~, weight ~i_Y~:
 
 #+BEGIN_SRC
-opacity(i_T, i_P, i_L, i_Y) = ktable[i_Y + N_Y * i_L + N_Y * N_L * i_P + N_Y * N_L * N_P * i_L]
+opacity(i_T, i_P, i_L, i_Y) = ktable[i_Y + N_Y * i_L + N_Y * N_L * i_P + N_Y * N_L * N_P * i_T]
 #+END_SRC
 
 Scattering:
