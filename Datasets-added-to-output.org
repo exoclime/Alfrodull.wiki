@@ -26,3 +26,6 @@ Some values ( currently g_{0} and \omega_{0} ) can be stored by setting the ~Alf
 This is usually not done during the simulation run, but just enabled before running one additional step at end of simulation.
 
 The upward flux at top of atmosphere per wavelength is always stored, as they are of general interest.
+
+* Getting ALL values in text files
+If *all* the values (also those of intermediate calculations) are needed, per column and per wavelength, there is a [[https://github.com/exoclime/Alfrodull/wiki/Debugging-and-inspecting][debug switch]] that requires recompilation. This will dump everything to text files, per column. But this is rather slow and takes up a horrendous amount of space.
