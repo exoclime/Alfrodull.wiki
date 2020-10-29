@@ -12,8 +12,6 @@ Alfrodull adds some datasets to the output HDF5 files:
 - ~cos_zenith_angles~: cos zenith angle computed at TOA.
 - ~dgrt_qheat_scaling~: scaling applied to DG Qheat (increases and decreases between 0 and 1 during spin-up/spin-down). (not directly from Alf)
 - ~g0_band~: optional, g_{0} asymmetry per band.
-- ~insol~: insolation per column at TOA. (not directly from Alf)
-- ~insol_annual~: mean of insolation over one orbit. (not directly from Alf)
 - ~lambda_deltawave~: wavelength bins width
 - ~lambda_interwave~: wavelength bins interface
 - ~lambda_wave~: wavelength bins centers
