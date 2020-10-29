@@ -1,0 +1,30 @@
+* Alfrodull specific datasets
+
+Alfrodull adds some datasets to the output HDF5 files:
+
+- ~Alf_Qheat~ : Qheat from Alf.
+- ~F_dir_tot~: total upward flux.
+- ~F_down_tot~: total downward flux.
+- ~F_up_tot~: total upward flux.
+- ~F_net~: total net flux.
+- ~F_up_TOA_spectrum~: upward flux at top of atmosphere per wavelength bin.
+- ~alf_spectrum~: incoming stellar spectrum before angular computation (dimensions: one value per wavelength bin).
+- ~cos_zenith_angles~: cos zenith angle computed at TOA.
+- ~dgrt_qheat_scaling~: scaling applied to DG Qheat (increases and decreases between 0 and 1 during spin-up/spin-down). (not directly from Alf)
+- ~g0_band~: optional, g_{0} asymmetry per band.
+- ~insol~: insolation per column at TOA. (not directly from Alf)
+- ~insol_annual~: mean of insolation over one orbit. (not directly from Alf)
+- ~lambda_deltawave~: wavelength bins width
+- ~lambda_interwave~: wavelength bins interface
+- ~lambda_wave~: wavelength bins centers
+- ~qheat_scaling~: scaling applied to Alf Qheat (increases and decreases between 0 and 1 during spin-up/spin-down).
+- ~w0_band~: optional, \omega_{0} single scattering albedo per band
+
+* Values per wavelength are optional.
+Values per wavelength are usually not stored for disk space conservation reason. As they add one dimension to all output arrays, the output gets prohibitively large. We do store total net, upward, downward, directional fluxes per cell (over all wavelength).
+
+Some values ( currently g_{0} and \omega_{0} ) can be stored by setting the ~Alf_store_w0_g0~ config option to ~true~. 
+
+This is usually not done during the simulation run, but just enabled before running one additional step at end of simulation.
+
+The upward flux at top of atmosphere per wavelength is always stored, as they are of general interest.
