@@ -9,7 +9,7 @@ Alfrodull adds some datasets to the output HDF5 files:
 - ~F_net~: total net flux.
 - ~F_up_TOA_spectrum~: upward flux at top of atmosphere per wavelength bin.
 - ~alf_spectrum~: incoming stellar spectrum before angular computation (dimensions: one value per wavelength bin).
-- ~cos_zenith_angles~: cos zenith angle computed at TOA.
+- ~cos_zenith_angles~: cos zenith angle per column.
 - ~dgrt_qheat_scaling~: scaling applied to DG Qheat (increases and decreases between 0 and 1 during spin-up/spin-down). (not directly from Alf)
 - ~g0_band~: optional, g_{0} asymmetry per band.
 - ~lambda_deltawave~: wavelength bins width
