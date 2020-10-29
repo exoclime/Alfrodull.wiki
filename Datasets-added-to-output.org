@@ -18,7 +18,7 @@ Alfrodull adds some datasets to the output HDF5 files:
 - ~qheat_scaling~: scaling applied to Alf Qheat (increases and decreases between 0 and 1 during spin-up/spin-down).
 - ~w0_band~: optional, \omega_{0} single scattering albedo per band
 
-* Values per wavelength are optional.
+* Optional values per wavelength.
 Values per wavelength are usually not stored for disk space conservation reason. As they add one dimension to all output arrays, the output gets prohibitively large. We do store total net, upward, downward, directional fluxes per cell (over all wavelength).
 
 Some values ( currently g_{0} and \omega_{0} ) can be stored by setting the ~Alf_store_w0_g0~ config option to ~true~. 
@@ -27,5 +27,5 @@ This is usually not done during the simulation run, but just enabled before runn
 
 The upward flux at top of atmosphere per wavelength is always stored, as they are of general interest.
 
-* Getting ALL values in text files
+* Getting ALL values in text files.
 If *all* the values (also those of intermediate calculations) are needed, per column and per wavelength, there is a [[https://github.com/exoclime/Alfrodull/wiki/Debugging-and-inspecting][debug switch]] that requires recompilation. This will dump everything to text files, per column. But this is rather slow and takes up a horrendous amount of space.
